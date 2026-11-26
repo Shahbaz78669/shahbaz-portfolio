@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahbaz Khan — AI/ML Engineer, Builder &amp; Mechanical Engineering Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #09090b;
+      --bg-surface: rgba(20, 22, 30, 0.72);
+      --bg-surface-solid: #13151d;
+      --bg-elevated: rgba(30, 33, 45, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(34, 211, 238, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --nav-bg: rgba(9, 9, 11, 0.78);
+      --pill-bg: rgba(255, 255, 255, 0.05);
+      --pill-text: #d4d4d8;
+      --canvas-node: rgba(34, 211, 238, 0.55);
+      --canvas-line: rgba(129, 140, 248, 0.16);
+      --card-shadow: 0 18px 45px -20px rgba(0, 0, 0, 0.7);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-solid: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(14, 116, 144, 0.4);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-cyan: #0891b2;
+      --accent-indigo: #4f46e5;
+      --accent-emerald: #059669;
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --pill-bg: rgba(15, 23, 42, 0.05);
+      --pill-text: #334155;
+      --canvas-node: rgba(8, 145, 178, 0.45);
+      --canvas-line: rgba(79, 70, 229, 0.14);
+      --card-shadow: 0 16px 36px -18px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .nav-blur {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-indigo) 55%, var(--accent-emerald) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 540px;
+      height: 540px;
+      border-radius: 9999px;
+      filter: blur(120px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .tech-pill {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .filter-btn {
+      background: var(--pill-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      color: #09090b;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .filter-btn.active {
+      color: #ffffff;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo), var(--accent-emerald));
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    .modal-backdrop {
+      background: rgba(5, 7, 12, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .input-field {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400/30 selection:text-cyan-200">
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 nav-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center font-display font-bold text-sm tracking-tight text-zinc-950 bg-gradient-to-br from-cyan-400 via-indigo-400 to-emerald-400 shadow-lg shadow-cyan-500/20">
+          SK
+        </span>
+        <span class="font-display font-semibold text-base tracking-tight" style="color: var(--text-primary);">
+          Shahbaz Khan
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary Navigation">
+        <a href="#about" class="transition-colors hover:text-cyan-400" style="color: var(--text-secondary);">About</a>
+        <a href="#projects" class="transition-colors hover:text-cyan-400" style="color: var(--text-secondary);">Projects</a>
+        <a href="#skills" class="transition-colors hover:text-cyan-400" style="color: var(--text-secondary);">Skills</a>
+        <a href="#education" class="transition-colors hover:text-cyan-400" style="color: var(--text-secondary);">Education</a>
+        <a href="#contact" class="transition-colors hover:text-cyan-400" style="color: var(--text-secondary);">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="w-9 h-9 rounded-xl flex items-center justify-center tech-pill hover:border-cyan-400/50 transition-colors"
+          aria-label="Toggle dark and light theme"
+          title="Switch Theme"
+        >
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 hidden"></i>
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4"></i>
+        </button>
+
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-zinc-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:opacity-95 transition-opacity shadow-md shadow-cyan-500/15"
+        >
+          <span>Let's Connect</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center tech-pill"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu" id="mobile-menu-icon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t px-4 py-4 space-y-2" style="border-color: var(--border-subtle); background: var(--bg-surface-solid);">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/5" style="color: var(--text-primary);">About</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/5" style="color: var(--text-primary);">Projects</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/5" style="color: var(--text-primary);">Skills</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/5" style="color: var(--text-primary);">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/5" style="color: var(--text-primary);">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" aria-hidden="true"></canvas>
+      <div class="hero-glow -top-32 -left-24 bg-cyan-500"></div>
+      <div class="hero-glow top-20 -right-32 bg-indigo-500"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full tech-pill text-xs font-mono mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>NIT Hamirpur · B.Tech Mechanical Engineering (2024–2028)</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08] mb-5">
+            Hi, I'm <span class="gradient-text">Shahbaz Khan</span>.<br />
+            Building AI, MLOps &amp; Interactive Systems.
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-8" style="color: var(--text-secondary);">
+            Driven by one guiding principle — <span class="font-mono text-sm px-2 py-0.5 rounded tech-pill" style="color: var(--accent-cyan);">JUST TO INNOVATE.</span> — I combine engineering rigor with production machine learning, 3D web development, and clear technical communication to turn complex ideas into real-world tools.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 mb-10">
+            <a
+              href="#projects"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-zinc-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20"
+            >
+              <span>Explore All Projects</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm glass-card"
+              style="color: var(--text-primary);"
+            >
+              <i data-lucide="mail" class="w-4 h-4 text-cyan-400"></i>
+              <span>Contact Me</span>
+            </a>
+
+            <div class="flex items-center gap-2 ml-0 sm:ml-2">
+              <a
+                href="https://github.com/Shahbaz78669"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-11 h-11 rounded-xl flex items-center justify-center glass-card hover:text-cyan-400 transition-colors"
+                aria-label="GitHub Profile"
+                title="GitHub: Shahbaz78669"
+              >
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/shahbaz-khan-841aa8325/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-11 h-11 rounded-xl flex items-center justify-center glass-card hover:text-cyan-400 transition-colors"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn: Shahbaz Khan"
+              >
+                <i data-lucide="linkedin" class="w-5 h-5"></i>
+              </a>
+              <a
+                href="mailto:shahbazkhan211016@gmail.com"
+                class="w-11 h-11 rounded-xl flex items-center justify-center glass-card hover:text-cyan-400 transition-colors"
+                aria-label="Email Shahbaz Khan"
+                title="Email: shahbazkhan211016@gmail.com"
+              >
+                <i data-lucide="send" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grounded Metrics Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-display text-2xl sm:text-3xl font-bold gradient-text">13</div>
+            <div class="text-xs sm:text-sm mt-1 font-medium" style="color: var(--text-secondary);">Showcase Projects</div>
+            <div class="text-xs mt-0.5 font-mono" style="color: var(--text-muted);">ML, 3D Web, Mobile &amp; FEA</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-display text-2xl sm:text-3xl font-bold gradient-text">~0.99</div>
+            <div class="text-xs sm:text-sm mt-1 font-medium" style="color: var(--text-secondary);">F1 / Precision / Recall</div>
+            <div class="text-xs mt-0.5 font-mono" style="color: var(--text-muted);">Network Security ML Pipeline</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-display text-2xl sm:text-3xl font-bold gradient-text">End-to-End</div>
+            <div class="text-xs sm:text-sm mt-1 font-medium" style="color: var(--text-secondary);">MLOps &amp; Deployment</div>
+            <div class="text-xs mt-0.5 font-mono" style="color: var(--text-muted);">MLflow · Docker · FastAPI · AWS</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-display text-2xl sm:text-3xl font-bold gradient-text">Communicator</div>
+            <div class="text-xs sm:text-sm mt-1 font-medium" style="color: var(--text-secondary);">Clarity &amp; Collaboration</div>
+            <div class="text-xs mt-0.5 font-mono" style="color: var(--text-muted);">Bridging Tech &amp; People</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Profile Identity Card (Monogram, no fabricated portrait) -->
+          <div class="lg:col-span-4 glass-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-emerald-400 flex items-center justify-center font-display text-2xl font-bold text-zinc-950 shadow-lg shadow-indigo-500/20 shrink-0">
+                SK
+              </div>
+              <div>
+                <h2 class="font-display text-xl font-bold" style="color: var(--text-primary);">Shahbaz Khan</h2>
+                <p class="text-xs font-mono mt-0.5" style="color: var(--accent-cyan);">@Shahbaz78669</p>
+              </div>
+            </div>
+
+            <div class="space-y-3.5 text-sm mb-6" style="color: var(--text-secondary);">
+              <div class="flex items-center gap-3">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                <span>NIT Hamirpur · B.Tech Mechanical (2024–2028)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                <span>Prayagraj, UP &amp; Hamirpur, HP, India</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="message-square-heart" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span>Strong Technical &amp; Interpersonal Communicator</span>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t space-y-2.5" style="border-color: var(--border-subtle);">
+              <button
+                type="button"
+                class="copy-email-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl tech-pill text-xs font-mono hover:border-cyan-400/50 transition-colors"
+              >
+                <span class="truncate">shahbazkhan211016@gmail.com</span>
+                <span class="inline-flex items-center gap-1 text-cyan-400 shrink-0 ml-2">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy</span>
+                </span>
+              </button>
+              <div class="grid grid-cols-2 gap-2.5">
+                <a
+                  href="https://github.com/Shahbaz78669"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl tech-pill text-xs font-medium hover:border-cyan-400/50 transition-colors"
+                >
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/shahbaz-khan-841aa8325/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl tech-pill text-xs font-medium hover:border-cyan-400/50 transition-colors"
+                >
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative & Core Pillars -->
+          <div class="lg:col-span-8 space-y-6">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-cyan);">01 / About Me</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+                Engineering Depth Meets Clear Communication
+              </h2>
+            </div>
+
+            <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
+              I'm a Mechanical Engineering undergraduate at the <strong style="color: var(--text-primary);">National Institute of Technology (NIT) Hamirpur</strong> with a deep passion for AI, Machine Learning, and building full-stack digital products. Whether I'm architecting an end-to-end threat detection pipeline with MLflow and Docker, rendering interactive 3D planetary simulations in Three.js, or writing Finite Element Analysis solvers in MATLAB, I love shipping systems that actually work.
+            </p>
+            <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
+              Beyond writing code and training models, I pride myself on being a <strong style="color: var(--text-primary);">clear, thoughtful communicator</strong> — able to break down complex algorithms, collaborate smoothly across disciplines, and present technical solutions so teammates and stakeholders can act on them with confidence.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="glass-card rounded-2xl p-5">
+                <div class="w-10 h-10 rounded-xl bg-cyan-400/15 text-cyan-400 flex items-center justify-center mb-3.5">
+                  <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-semibold text-base mb-1.5">Production ML &amp; MLOps</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                  Modular pipelines, experiment tracking (MLflow &amp; DagsHub), FastAPI inference, Docker, and cloud deployment.
+                </p>
+              </div>
+              <div class="glass-card rounded-2xl p-5">
+                <div class="w-10 h-10 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center mb-3.5">
+                  <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-semibold text-base mb-1.5">Interactive Web &amp; Mobile</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                  From Three.js 3D space exploration in TypeScript to React Native mobile apps and Streamlit analytics dashboards.
+                </p>
+              </div>
+              <div class="glass-card rounded-2xl p-5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center mb-3.5">
+                  <i data-lucide="messages-square" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-semibold text-base mb-1.5">Clear Communication</h3>
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                  Translating technical architecture, ML results, and engineering reports into crisp, persuasive narratives.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-cyan);">02 / Portfolio Work</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+              Projects &amp; Builds
+            </h2>
+            <p class="text-sm mt-2 max-w-xl" style="color: var(--text-secondary);">
+              All populated repositories from <a href="https://github.com/Shahbaz78669?tab=repositories" target="_blank" rel="noopener noreferrer" class="underline decoration-cyan-400/60 hover:text-cyan-400">GitHub</a> alongside notable AI &amp; engineering builds. Click any card for architecture details.
+            </p>
+          </div>
+
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);"></i>
+            <input
+              id="project-search"
+              type="text"
+              placeholder="Search projects or stack..."
+              class="input-field w-full pl-10 pr-4 py-2.5 rounded-xl text-sm"
+              aria-label="Search projects by title, description, or technology"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filters & Count -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <div id="project-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
+            <button type="button" data-category="All" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-medium">All</button>
+            <button type="button" data-category="ML & MLOps" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">ML &amp; MLOps</button>
+            <button type="button" data-category="Deep Learning & AI" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">Deep Learning &amp; AI</button>
+            <button type="button" data-category="Web, 3D & Mobile" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">Web, 3D &amp; Mobile</button>
+            <button type="button" data-category="Automation & Engineering" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">Automation &amp; Engineering</button>
+          </div>
+          <span id="project-count" class="text-xs font-mono" style="color: var(--text-muted);">Showing 13 of 13 projects</span>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Empty State -->
+        <div id="projects-empty" class="hidden glass-card rounded-2xl p-10 text-center">
+          <i data-lucide="folder-search" class="w-10 h-10 mx-auto mb-3 text-cyan-400"></i>
+          <h3 class="font-display font-semibold text-lg mb-1">No matching projects</h3>
+          <p class="text-sm mb-4" style="color: var(--text-secondary);">Try another keyword or switch back to all categories.</p>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-950 bg-cyan-400 hover:opacity-90 transition-opacity"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-cyan);">03 / Capabilities</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+              Technical Stack &amp; Communication Strengths
+            </h2>
+          </div>
+          <div id="skill-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-skill-group="All" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-medium">All</button>
+            <button type="button" data-skill-group="Communication & Soft Skills" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">Communication</button>
+            <button type="button" data-skill-group="ML & AI" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">ML &amp; AI</button>
+            <button type="button" data-skill-group="MLOps & Cloud" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">MLOps &amp; Cloud</button>
+            <button type="button" data-skill-group="Web, Mobile & Code" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">Web &amp; Code</button>
+            <button type="button" data-skill-group="Engineering & FEA" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium">Engineering</button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-cyan);">04 / Academic Background</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+            Education &amp; Foundation
+          </h2>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 shrink-0">
+                <i data-lucide="landmark" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--text-primary);">
+                  National Institute of Technology (NIT) Hamirpur
+                </h3>
+                <p class="text-sm sm:text-base font-medium mt-0.5" style="color: var(--accent-cyan);">
+                  Bachelor of Technology (B.Tech) in Mechanical Engineering
+                </p>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full tech-pill text-xs font-mono shrink-0 self-start">
+              2024 – 2028
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--text-secondary);">
+            Building a rigorous analytical foundation in computational mechanics, thermal systems, and mathematical modeling while independently engineering production machine learning, RAG, and full-stack software projects.
+          </p>
+
+          <div class="grid sm:grid-cols-3 gap-3.5">
+            <div class="p-4 rounded-2xl tech-pill">
+              <div class="text-xs font-mono text-cyan-400 mb-1">ME-351</div>
+              <div class="font-semibold text-sm mb-1" style="color: var(--text-primary);">Finite Elements in Engineering</div>
+              <p class="text-xs" style="color: var(--text-secondary);">MATLAB 2D Plane Strain &amp; Truss FEA solvers, custom Gauss elimination, ANSYS &amp; Hypermesh.</p>
+            </div>
+            <div class="p-4 rounded-2xl tech-pill">
+              <div class="text-xs font-mono text-indigo-400 mb-1">Thermal Systems</div>
+              <div class="font-semibold text-sm mb-1" style="color: var(--text-primary);">Heat Transfer &amp; Energy</div>
+              <p class="text-xs" style="color: var(--text-secondary);">Heat exchanger analysis, convective boundary layers, and thermal energy storage forecasting.</p>
+            </div>
+            <div class="p-4 rounded-2xl tech-pill">
+              <div class="text-xs font-mono text-emerald-400 mb-1">Mechanics</div>
+              <div class="font-semibold text-sm mb-1" style="color: var(--text-primary);">Theory of Machines</div>
+              <p class="text-xs" style="color: var(--text-secondary);">Kinematics, dynamics, experimental apparatus modeling, and structured engineering documentation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-cyan);">05 / Get In Touch</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 tracking-tight">
+                Let's Build Something Meaningful
+              </h2>
+              <p class="text-sm sm:text-base mt-3 leading-relaxed" style="color: var(--text-secondary);">
+                Open to internships, AI/ML engineering collaborations, research discussions, and full-stack projects. Reach out directly anytime.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-400/15 text-cyan-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-mono" style="color: var(--text-muted);">Email</div>
+                    <a href="mailto:shahbazkhan211016@gmail.com" class="text-sm font-medium truncate block hover:text-cyan-400 transition-colors">
+                      shahbazkhan211016@gmail.com
+                    </a>
+                  </div>
+                </div>
+                <button type="button" class="copy-email-btn px-3 py-1.5 rounded-lg tech-pill text-xs font-mono hover:border-cyan-400/50 transition-colors shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <a
+                href="https://github.com/Shahbaz78669"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-mono" style="color: var(--text-muted);">GitHub</div>
+                    <div class="text-sm font-medium truncate group-hover:text-cyan-400 transition-colors">github.com/Shahbaz78669</div>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 shrink-0" style="color: var(--text-muted);"></i>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/shahbaz-khan-841aa8325/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-mono" style="color: var(--text-muted);">LinkedIn</div>
+                    <div class="text-sm font-medium truncate group-hover:text-cyan-400 transition-colors">Shahbaz Khan · NIT Hamirpur</div>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 shrink-0" style="color: var(--text-muted);"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display text-xl font-bold mb-1">Quick Message</h3>
+            <p class="text-xs sm:text-sm mb-6" style="color: var(--text-secondary);">
+              Compose a note below to launch your email client pre-addressed to Shahbaz Khan.
+            </p>
+
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Your Name</label>
+                  <input id="contact-name" name="name" type="text" required placeholder="e.g. Alex Verma" class="input-field w-full px-4 py-2.5 rounded-xl text-sm" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Your Email</label>
+                  <input id="contact-email" name="email" type="email" required placeholder="you@example.com" class="input-field w-full px-4 py-2.5 rounded-xl text-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="contact-subject" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Subject</label>
+                <input id="contact-subject" name="subject" type="text" required placeholder="Internship opportunity / Project collaboration" class="input-field w-full px-4 py-2.5 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label for="contact-message" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Message</label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Tell me about the role, project, or idea..." class="input-field w-full px-4 py-2.5 rounded-xl text-sm resize-y"></textarea>
+              </div>
+              <div id="form-error" class="hidden text-xs text-rose-400 font-medium"></div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button
+                  type="submit"
+                  class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-zinc-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:opacity-95 transition-opacity shadow-lg shadow-cyan-500/20"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Open Email Draft</span>
+                </button>
+                <span class="text-xs font-mono" style="color: var(--text-muted);">Direct to shahbazkhan211016@gmail.com</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t py-8" style="border-color: var(--border-subtle);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted);">
+      <div>© 2026 Shahbaz Khan · Built with precision &amp; clarity.</div>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/Shahbaz78669" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/shahbaz-khan-841aa8325/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">LinkedIn</a>
+        <a href="mailto:shahbazkhan211016@gmail.com" class="hover:text-cyan-400 transition-colors">Email</a>
+        <a href="#top" class="inline-flex items-center gap-1 hover:text-cyan-400 transition-colors font-medium">
+          <span>Top</span>
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div
+    id="project-modal"
+    class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative" style="background: var(--bg-surface-solid);">
+      <button
+        id="modal-close-btn"
+        type="button"
+        class="absolute top-5 right-5 w-9 h-9 rounded-xl tech-pill flex items-center justify-center hover:border-cyan-400/50 transition-colors"
+        aria-label="Close project details"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div id="modal-badges" class="flex flex-wrap items-center gap-2 mb-3 pr-10"></div>
+      <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold mb-3" style="color: var(--text-primary);"></h3>
+      <p id="modal-summary" class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--text-secondary);"></p>
+
+      <div class="mb-6">
+        <h4 class="text-xs font-mono uppercase tracking-wider mb-3" style="color: var(--accent-cyan);">Architecture &amp; Highlights</h4>
+        <ul id="modal-highlights" class="space-y-2 text-sm" style="color: var(--text-secondary);"></ul>
+      </div>
+
+      <div class="mb-7">
+        <h4 class="text-xs font-mono uppercase tracking-wider mb-3" style="color: var(--accent-cyan);">Tech Stack</h4>
+        <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="modal-links" class="flex flex-wrap items-center gap-3 pt-4 border-t" style="border-color: var(--border-subtle);"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl glass-card text-xs sm:text-sm font-medium flex items-center gap-2.5 translate-y-20 opacity-0 pointer-events-none transition-all duration-300"
+    style="background: var(--bg-surface-solid); border-color: var(--border-hover);"
+    role="status"
+    aria-live="polite"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'networksecurity',
+        title: 'Network Security ML Pipeline',
+        repoName: 'networksecurity',
+        category: 'ML & MLOps',
+        featured: true,
+        accent: 'from-cyan-400 to-indigo-500',
+        icon: 'shield-check',
+        summary: 'End-to-end machine learning pipeline for detecting malicious network traffic and phishing threats, engineered with modular stages and full MLOps tracking.',
+        highlights: [
+          'Modular entity-component architecture covering Data Ingestion, Validation, Transformation, Model Training, and Batch Prediction.',
+          'Integrated MLflow with DagsHub for experiment tracking, artifact logging, and parallel coordinate plots — achieving ~0.99 F1, Precision, and Recall across cross-validation runs.',
+          'Automated data ingestion via MongoDB Atlas, hyperparameter grid search on Random Forest & XGBoost, FastAPI REST endpoints, Docker containerization, AWS deployment, and GitHub Actions.'
+        ],
+        stack: ['Python', 'FastAPI', 'MLflow', 'DagsHub', 'MongoDB Atlas', 'Docker', 'XGBoost', 'GitHub Actions'],
+        githubUrl: 'https://github.com/Shahbaz78669/networksecurity',
+        liveUrl: null
+      },
+      {
+        id: 'space-website',
+        title: 'COSMOS — 3D Space Exploration',
+        repoName: 'Space-Website',
+        category: 'Web, 3D & Mobile',
+        featured: true,
+        accent: 'from-indigo-400 to-purple-500',
+        icon: 'orbit',
+        summary: 'Interactive 3D space exploration web application featuring a navigable Solar System, shader-animated 3D Sun, detailed planetary models, galaxies, and a Black Hole simulation.',
+        highlights: [
+          'Built with 98.2% TypeScript using React, Three.js, Tailwind CSS, and Vite for responsive real-time 3D graphics.',
+          'Includes custom shader-based animated Sun and Black Hole visualization with accretion disk and photon ring.',
+          'Deployed live on Vercel for instant browser exploration.'
+        ],
+        stack: ['TypeScript', 'React', 'Three.js', 'Tailwind CSS', 'Vite', 'Vercel'],
+        githubUrl: 'https://github.com/Shahbaz78669/Space-Website',
+        liveUrl: 'https://spaceexploration-rouge.vercel.app'
+      },
+      {
+        id: 'intership-scout',
+        title: 'Internship Scout Automation',
+        repoName: 'InterShip_Scout',
+        category: 'Automation & Engineering',
+        featured: true,
+        accent: 'from-emerald-400 to-cyan-500',
+        icon: 'radar',
+        summary: 'Automated multi-platform internship scout that monitors RemoteOK, WeWorkRemotely, and custom boards, deduplicates listings in SQLite, and sends instant Email & WhatsApp alerts.',
+        highlights: [
+          '100% Python pipeline with SQLite (jobs.db) persistence to guarantee zero duplicate notifications.',
+          'Multi-channel instant alert dispatch via formatted HTML SMTP Email and Twilio/CallMeBot WhatsApp integration.',
+          'Runs hands-free on a daily cron schedule using GitHub Actions.'
+        ],
+        stack: ['Python', 'SQLite', 'GitHub Actions', 'SMTP Email', 'WhatsApp API'],
+        githubUrl: 'https://github.com/Shahbaz78669/InterShip_Scout',
+        liveUrl: null
+      },
+      {
+        id: 'energy-storage-system',
+        title: 'Thermal Energy Storage Forecasting',
+        repoName: 'Energy-Storage-System',
+        category: 'ML & MLOps',
+        featured: true,
+        accent: 'from-amber-400 to-orange-500',
+        icon: 'flame',
+        summary: 'Interactive Streamlit analytics and forecasting dashboard for exploring building thermal energy storage telemetry with multivariate forecasts and confidence bands.',
+        highlights: [
+          'Supports flexible data ingestion via CSV upload, built-in sample telemetry, or manual entry.',
+          'Clean modular codebase separating data processing, forecasting, statistics, and sample generation.',
+          'Trains a lightweight multivariate forecast model on live inputs and visualizes historical trends, future projections, confidence bands, and summary statistics.'
+        ],
+        stack: ['Python', 'Streamlit', 'Multivariate Forecasting', 'Data Analytics', 'HTML'],
+        githubUrl: 'https://github.com/Shahbaz78669/Energy-Storage-System',
+        liveUrl: null
+      },
+      {
+        id: 'ann-churn',
+        title: 'Customer Churn ANN Classifier',
+        repoName: 'ANN-Classification-churn',
+        category: 'Deep Learning & AI',
+        featured: false,
+        accent: 'from-rose-400 to-indigo-500',
+        icon: 'brain-circuit',
+        summary: 'Step-by-step Artificial Neural Network binary classification workflow predicting bank customer churn (Exited 0/1) with TensorFlow/Keras and a Python prediction app.',
+        highlights: [
+          'End-to-end preprocessing: noise column removal, LabelEncoder & OneHotEncoder categorical pipelines, and feature scaling.',
+          'Trained Keras neural network with sigmoid output and binary cross-entropy loss, serialized as reusable .h5 models.',
+          'Paired with an interactive Python inference script (app.py).'
+        ],
+        stack: ['Python', 'TensorFlow', 'Keras', 'scikit-learn', 'Pandas'],
+        githubUrl: 'https://github.com/Shahbaz78669/ANN-Classification-churn',
+        liveUrl: null
+      },
+      {
+        id: 'imdb-sentiment',
+        title: 'IMDB Review Sentiment Predictor',
+        repoName: 'IMDB-dataset-prediction',
+        category: 'Deep Learning & AI',
+        featured: false,
+        accent: 'from-sky-400 to-blue-500',
+        icon: 'message-square-text',
+        summary: 'Natural language processing pipeline and Streamlit web app for classifying sentiment on IMDB movie reviews using word embeddings.',
+        highlights: [
+          'Dedicated experimentation notebooks covering word embeddings, IMDB dataset preparation, and prediction verification.',
+          'Interactive Streamlit front end (main.py) for real-time review sentiment scoring.'
+        ],
+        stack: ['Python', 'NLP', 'Word Embeddings', 'Streamlit', 'Jupyter'],
+        githubUrl: 'https://github.com/Shahbaz78669/IMDB-dataset-prediction',
+        liveUrl: null
+      },
+      {
+        id: 'rag-system',
+        title: 'RAG Pipeline with LangChain & ChromaDB',
+        repoName: 'RAG Architecture',
+        category: 'Deep Learning & AI',
+        featured: false,
+        accent: 'from-teal-400 to-emerald-500',
+        icon: 'sparkles',
+        summary: 'End-to-end Retrieval-Augmented Generation system using LangChain v1.0+, ChromaDB vector storage, and 768-dimensional Gemini embeddings for grounded QA.',
+        highlights: [
+          'Configured Google gemini-embedding-2-preview (768-dim vectors) with ChromaDB and LCEL retrieval chains (RunnablePassthrough, StrOutputParser).',
+          'Evaluates semantic retrieval quality via pairwise cosine similarity matrices using scikit-learn.',
+          'Benchmarks open-weight and hosted LLMs across Hugging Face Inference Providers and Google AI Studio.'
+        ],
+        stack: ['Python', 'LangChain', 'ChromaDB', 'Gemini Embeddings', 'scikit-learn'],
+        githubUrl: 'https://github.com/Shahbaz78669',
+        liveUrl: null
+      },
+      {
+        id: 'sample-mobile-project',
+        title: 'React Native E-Commerce App',
+        repoName: 'sample_mobile_project',
+        category: 'Web, 3D & Mobile',
+        featured: false,
+        accent: 'from-violet-400 to-fuchsia-500',
+        icon: 'smartphone',
+        summary: 'Cross-platform React Native & Expo mobile e-commerce application featuring an infinite-scroll product catalog, debounced search, persisted favorites, and custom lifecycle hooks.',
+        highlights: [
+          'Main Catalog with pagination, infinite scrolling, pull-to-refresh, and debounced search backed by the DummyJSON API.',
+          'Local Favorites persistence using Redux and redux-persist, plus detailed product views with ratings and availability.',
+          'Includes custom useAppLifecycle hook (AppState) and Jest test suite.'
+        ],
+        stack: ['React Native', 'Expo', 'JavaScript', 'Redux', 'Jest'],
+        githubUrl: 'https://github.com/Shahbaz78669/sample_mobile_project',
+        liveUrl: null
+      },
+      {
+        id: 'ml-aws',
+        title: 'End-to-End ML App on AWS',
+        repoName: 'Machine-Learning-project',
+        category: 'ML & MLOps',
+        featured: false,
+        accent: 'from-cyan-400 to-teal-500',
+        icon: 'cloud',
+        summary: 'Production-structured machine learning pipeline and Flask web inference application powered by CatBoost and configured for AWS Elastic Beanstalk deployment.',
+        highlights: [
+          'Model training and evaluation notebooks integrated with CatBoost gradient boosting.',
+          'Flask application (app.py / application.py) served via Gunicorn with .ebextensions cloud deployment configuration.'
+        ],
+        stack: ['Python', 'Flask', 'CatBoost', 'AWS Elastic Beanstalk', 'Gunicorn'],
+        githubUrl: 'https://github.com/Shahbaz78669/Machine-Learning-project',
+        liveUrl: null
+      },
+      {
+        id: 'mlproject',
+        title: 'ML Prediction Web App (Render)',
+        repoName: 'mlproject',
+        category: 'ML & MLOps',
+        featured: false,
+        accent: 'from-blue-400 to-indigo-500',
+        icon: 'layers',
+        summary: 'End-to-end Python machine learning workflow packaged into an interactive Flask web application with HTML templates and Render deployment manifest.',
+        highlights: [
+          'Bridges Jupyter Notebook data analysis and model training directly into a browser-accessible Flask inference UI.',
+          'Includes render.yaml for reproducible cloud web service deployment.'
+        ],
+        stack: ['Python', 'Flask', 'Jupyter Notebook', 'Render', 'HTML'],
+        githubUrl: 'https://github.com/Shahbaz78669/mlproject',
+        liveUrl: null
+      },
+      {
+        id: 'mlflow-experiments',
+        title: 'MLflow & DagsHub Experiment Suite',
+        repoName: 'MlflowExperiments',
+        category: 'ML & MLOps',
+        featured: false,
+        accent: 'from-sky-400 to-cyan-500',
+        icon: 'activity',
+        summary: 'Reproducible MLOps experiment tracking repository demonstrating remote DagsHub initialization and structured MLflow parameter and metric logging.',
+        highlights: [
+          'Clean reference setup for dagshub.init and mlflow.start_run() tracking workflows.',
+          'Supports reproducible model comparisons across training runs.'
+        ],
+        stack: ['Python', 'MLflow', 'DagsHub', 'Experiment Tracking'],
+        githubUrl: 'https://github.com/Shahbaz78669/MlflowExperiments',
+        liveUrl: null
+      },
+      {
+        id: 'me351-fea',
+        title: '2D Plane Strain & Truss FEA Suite',
+        repoName: 'ME-351 MATLAB FEA',
+        category: 'Automation & Engineering',
+        featured: false,
+        accent: 'from-emerald-400 to-teal-500',
+        icon: 'compass',
+        summary: 'Computational mechanics MATLAB suite implementing 2D Plane Strain Constant Strain Triangle (CST) mesh generation and Planar Truss Finite Element Analysis with a from-scratch Gauss elimination solver.',
+        highlights: [
+          'Generated 15-node, 16-element triangular mesh with 24 free DOFs under 55 kN uniform boundary traction without relying on built-in matrix backslash.',
+          'Validated 3-bar planar truss solver against exact hand-calculated equilibrium forces (-10 kN, +14.142 kN, -10 kN).',
+          'Documented in a complete 22-page NIT Hamirpur engineering report.'
+        ],
+        stack: ['MATLAB', 'Finite Element Analysis', 'Gauss Elimination', 'Structural Mechanics'],
+        githubUrl: 'https://github.com/Shahbaz78669',
+        liveUrl: null
+      },
+      {
+        id: 'flask-todo-api',
+        title: 'Flask To-Do List REST API',
+        repoName: 'LinkedIn Featured',
+        category: 'Web, 3D & Mobile',
+        featured: false,
+        accent: 'from-slate-400 to-indigo-400',
+        icon: 'server',
+        summary: 'Clean RESTful API built with Python and Flask demonstrating full CRUD operations (GET, POST, PUT, DELETE) on an in-memory task store.',
+        highlights: [
+          'Structured REST endpoint routing with JSON request/response lifecycle.',
+          'Featured on LinkedIn profile as a foundational backend engineering build.'
+        ],
+        stack: ['Python', 'Flask', 'REST API', 'CRUD'],
+        githubUrl: 'https://www.linkedin.com/in/shahbaz-khan-841aa8325/',
+        liveUrl: null
+      }
+    ];
+
+    const SKILL_GROUPS = [
+      {
+        group: 'Communication & Soft Skills',
+        icon: 'messages-square',
+        color: 'text-emerald-400',
+        bg: 'bg-emerald-400/15',
+        highlight: true,
+        description: 'Clear, empathetic communication that aligns engineering work with human and business goals.',
+        items: [
+          'Strong Technical Communication',
+          'Clear Documentation & Reporting',
+          'Cross-Disciplinary Collaboration',
+          'Presentation & Storytelling',
+          'Analytical Problem Framing',
+          'Team Coordination'
+        ]
+      },
+      {
+        group: 'ML & AI',
+        icon: 'brain-circuit',
+        color: 'text-cyan-400',
+        bg: 'bg-cyan-400/15',
+        highlight: false,
+        description: 'From classical tabular modeling to neural networks, NLP embeddings, and RAG pipelines.',
+        items: [
+          'Machine Learning',
+          'TensorFlow & Keras (ANN)',
+          'scikit-learn',
+          'XGBoost & CatBoost',
+          'RAG (LangChain & ChromaDB)',
+          'NLP & Word Embeddings',
+          'Time-Series Forecasting'
+        ]
+      },
+      {
+        group: 'MLOps & Cloud',
+        icon: 'cloud-cog',
+        color: 'text-indigo-400',
+        bg: 'bg-indigo-400/15',
+        highlight: false,
+        description: 'Reproducible tracking, containerized serving, and automated CI/CD deployment.',
+        items: [
+          'MLflow & DagsHub',
+          'Docker',
+          'FastAPI & Flask',
+          'GitHub Actions (CI/CD & Cron)',
+          'AWS Elastic Beanstalk',
+          'Render & Vercel',
+          'MongoDB Atlas & SQLite'
+        ]
+      },
+      {
+        group: 'Web, Mobile & Code',
+        icon: 'code-2',
+        color: 'text-sky-400',
+        bg: 'bg-sky-400/15',
+        highlight: false,
+        description: 'Building interactive web applications, 3D visuals, dashboards, and mobile experiences.',
+        items: [
+          'Python',
+          'TypeScript & JavaScript',
+          'React & Vite',
+          'Three.js (3D Graphics)',
+          'Tailwind CSS',
+          'React Native, Expo & Redux',
+          'Streamlit & Jupyter'
+        ]
+      },
+      {
+        group: 'Engineering & FEA',
+        icon: 'wrench',
+        color: 'text-amber-400',
+        bg: 'bg-amber-400/15',
+        highlight: false,
+        description: 'Mechanical engineering foundations paired with numerical computing and simulation.',
+        items: [
+          'MATLAB',
+          'Finite Element Analysis (FEA)',
+          'Plane Strain & Truss Solvers',
+          'ANSYS & Hypermesh',
+          'Thermal & Heat Transfer',
+          'Numerical Linear Algebra'
+        ]
+      }
+    ];
+
+    const state = {
+      theme: 'dark',
+      activeCategory: 'All',
+      searchQuery: '',
+      activeSkillGroup: 'All',
+      selectedProjectId: null
+    };
+
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const email = 'shahbazkhan211016@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast('Email copied: ' + email);
+        }).catch(() => {
+          fallbackCopy(email);
+        });
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied: ' + text);
+      } catch (e) {
+        showToast('Email: ' + text);
+      }
+      document.body.removeChild(el);
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      try {
+        localStorage.setItem('sk_portfolio_theme', state.theme);
+      } catch (e) {}
+      const sun = document.getElementById('theme-icon-sun');
+      const moon = document.getElementById('theme-icon-moon');
+      if (sun && moon) {
+        if (state.theme === 'dark') {
+          sun.classList.remove('hidden');
+          moon.classList.add('hidden');
+        } else {
+          sun.classList.add('hidden');
+          moon.classList.remove('hidden');
+        }
+      }
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const empty = document.getElementById('projects-empty');
+      const countEl = document.getElementById('project-count');
+      if (!grid || !empty || !countEl) return;
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = PROJECTS.filter((p) => {
+        const matchCat = state.activeCategory === 'All' || p.category === state.activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.repoName.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q) ||
+          p.stack.some((t) => t.toLowerCase().includes(q))
+        );
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${PROJECTS.length} projects`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((p) => `
+        <article
+          class="glass-card project-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group"
+          data-project-id="${p.id}"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect ${p.title}"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${p.accent} flex items-center justify-center text-zinc-950 shadow-md">
+                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${p.featured ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-cyan-400/15 text-cyan-400 border border-cyan-400/30">Featured</span>' : ''}
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono tech-pill">${p.category}</span>
+              </div>
+            </div>
+
+            <h3 class="font-display text-lg font-bold mb-1 group-hover:text-cyan-400 transition-colors" style="color: var(--text-primary);">
+              ${p.title}
+            </h3>
+            <div class="text-[11px] font-mono mb-3" style="color: var(--text-muted);">${p.repoName}</div>
+
+            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">
+              ${p.summary}
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${p.stack.slice(0, 4).map((tech) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono tech-pill">${tech}</span>`).join('')}
+              ${p.stack.length > 4 ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono tech-pill">+${p.stack.length - 4}</span>` : ''}
+            </div>
+
+            <div class="flex items-center justify-between pt-3.5 border-t" style="border-color: var(--border-subtle);">
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-cyan-400">
+                <span>View Details</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+              <div class="flex items-center gap-2">
+                ${p.liveUrl ? `
+                  <a
+                    href="${p.liveUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-ext-link inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-400/15 text-emerald-400 border border-emerald-400/30 hover:bg-emerald-400/25 transition-colors"
+                    title="Open Live Demo"
+                  >
+                    <span>Live</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                ` : ''}
+                <a
+                  href="${p.githubUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-ext-link inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium tech-pill hover:border-cyan-400/50 transition-colors"
+                  title="Open Source Link"
+                >
+                  <i data-lucide="github" class="w-3 h-3"></i>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find((p) => p.id === projectId);
+      const modal = document.getElementById('project-modal');
+      if (!project || !modal) return;
+
+      state.selectedProjectId = projectId;
+      document.getElementById('modal-badges').innerHTML = `
+        <span class="px-3 py-1 rounded-full text-xs font-mono tech-pill">${project.category}</span>
+        <span class="px-3 py-1 rounded-full text-xs font-mono text-cyan-400 bg-cyan-400/15 border border-cyan-400/30">${project.repoName}</span>
+      `;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-summary').textContent = project.summary;
+      document.getElementById('modal-highlights').innerHTML = project.highlights.map((h) => `
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+          <span>${h}</span>
+        </li>
+      `).join('');
+      document.getElementById('modal-stack').innerHTML = project.stack.map((tech) => `
+        <span class="px-2.5 py-1 rounded-lg text-xs font-mono tech-pill">${tech}</span>
+      `).join('');
+
+      let linksHtml = `
+        <a
+          href="${project.githubUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:opacity-95 transition-opacity"
+        >
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>View on GitHub / Profile</span>
+        </a>
+      `;
+      if (project.liveUrl) {
+        linksHtml += `
+          <a
+            href="${project.liveUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-400/15 text-emerald-400 border border-emerald-400/30 hover:bg-emerald-400/25 transition-colors"
+          >
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Launch Live Demo</span>
+          </a>
+        `;
+      }
+      document.getElementById('modal-links').innerHTML = linksHtml;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      state.selectedProjectId = null;
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      if (!grid) return;
+      const filtered = state.activeSkillGroup === 'All'
+        ? SKILL_GROUPS
+        : SKILL_GROUPS.filter((g) => g.group === state.activeSkillGroup);
+
+      grid.innerHTML = filtered.map((g) => `
+        <div class="glass-card rounded-2xl p-6 ${g.highlight && state.activeSkillGroup === 'All' ? 'md:col-span-2 lg:col-span-1 ring-1 ring-emerald-400/30' : ''}">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl ${g.bg} ${g.color} flex items-center justify-center shrink-0">
+              <i data-lucide="${g.icon}" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-base" style="color: var(--text-primary);">${g.group}</h3>
+              ${g.highlight ? '<span class="text-[10px] font-mono uppercase tracking-wider text-emerald-400">Core Differentiator</span>' : ''}
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed mb-4" style="color: var(--text-secondary);">${g.description}</p>
+          <div class="flex flex-wrap gap-2">
+            ${g.items.map((item) => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium tech-pill">${item}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+      let rafId = null;
+
+      function resize() {
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        width = parent.clientWidth;
+        height = parent.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(48, Math.max(18, Math.floor((width * height) / 22000)));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 1.1
+        }));
+        drawFrame();
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+        const styles = getComputedStyle(document.documentElement);
+        const nodeColor = styles.getPropertyValue('--canvas-node').trim() || 'rgba(34,211,238,0.5)';
+        const lineColor = styles.getPropertyValue('--canvas-line').trim() || 'rgba(129,140,248,0.16)';
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!prefersReduced) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 135) {
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = nodeColor;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!prefersReduced) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        resize();
+      });
+
+      resize();
+    }
+
+    function initEvents() {
+      // Theme toggle
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('sk_portfolio_theme') || 'dark';
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      // Mobile menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Copy email buttons
+      document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+        btn.addEventListener('click', copyEmail);
+      });
+
+      // Project category filters
+      const filterContainer = document.getElementById('project-filters');
+      if (filterContainer) {
+        filterContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-category]');
+          if (!btn) return;
+          state.activeCategory = btn.getAttribute('data-category');
+          filterContainer.querySelectorAll('button[data-category]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProjects();
+        });
+      }
+
+      // Project search
+      const searchInput = document.getElementById('project-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderProjects();
+        });
+      }
+
+      // Reset filters button
+      const resetBtn = document.getElementById('reset-filters-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.activeCategory = 'All';
+          state.searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          if (filterContainer) {
+            filterContainer.querySelectorAll('button[data-category]').forEach((b) => {
+              b.classList.toggle('active', b.getAttribute('data-category') === 'All');
+            });
+          }
+          renderProjects();
+        });
+      }
+
+      // Project card click delegation
+      const projectsGrid = document.getElementById('projects-grid');
+      if (projectsGrid) {
+        projectsGrid.addEventListener('click', (e) => {
+          if (e.target.closest('.project-ext-link')) return;
+          const card = e.target.closest('[data-project-id]');
+          if (card) openProjectModal(card.getAttribute('data-project-id'));
+        });
+        projectsGrid.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const card = e.target.closest('[data-project-id]');
+            if (card && !e.target.closest('.project-ext-link')) {
+              e.preventDefault();
+              openProjectModal(card.getAttribute('data-project-id'));
+            }
+          }
+        });
+      }
+
+      // Modal closing
+      const modal = document.getElementById('project-modal');
+      const modalClose = document.getElementById('modal-close-btn');
+      if (modalClose) modalClose.addEventListener('click', closeProjectModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeProjectModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.selectedProjectId) closeProjectModal();
+      });
+
+      // Skill filters
+      const skillFilters = document.getElementById('skill-filters');
+      if (skillFilters) {
+        skillFilters.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-skill-group]');
+          if (!btn) return;
+          state.activeSkillGroup = btn.getAttribute('data-skill-group');
+          skillFilters.querySelectorAll('button[data-skill-group]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderSkills();
+        });
+      }
+
+      // Contact form
+      const contactForm = document.getElementById('contact-form');
+      const formError = document.getElementById('form-error');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const subject = document.getElementById('contact-subject').value.trim();
+          const message = document.getElementById('contact-message').value.trim();
+
+          if (!name || !email || !subject || !message) {
+            if (formError) {
+              formError.textContent = 'Please fill out all fields before opening your email draft.';
+              formError.classList.remove('hidden');
+            }
+            return;
+          }
+          if (formError) formError.classList.add('hidden');
+
+          const body = `Hi Shahbaz,\n\n${message}\n\nBest regards,\n${name} (${email})`;
+          const mailtoUrl = `mailto:shahbazkhan211016@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          window.location.href = mailtoUrl;
+          showToast('Email draft ready for shahbazkhan211016@gmail.com');
+          contactForm.reset();
+        });
+      }
+
+      // Scroll progress bar
+      const progressBar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+      }, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProjects();
+      renderSkills();
+      initEvents();
+      initHeroCanvas();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
